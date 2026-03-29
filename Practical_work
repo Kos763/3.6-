@@ -1,0 +1,154 @@
+# Практика:
+# 1 задание:
+
+# video_cards = []
+# video_cards_num = int(input('Количество видеокарт: '))
+# for i_num in range(video_cards_num):
+#     video = int(input(f'Видеокарта {i_num + 1}: '))
+#     video_cards.append(video)
+#
+# print(f'\nСтарый список видеокарт: {video_cards}')
+#
+# max_video_card = max(video_cards)
+#
+# for i_elem in video_cards:
+#     if i_elem == max_video_card:
+#         video_cards.remove(i_elem)
+#
+#
+# print(f'\nНовый список видеокарт: {video_cards}')
+
+# Задание 2. Кино
+
+# def is_film_exist(movie, films_list):
+#     for i_movie in films_list:
+#         if i_movie == movie:
+#             return True
+#
+# films = [
+#     'Крепкий орешек', 'Назад в будущее', 'Таксист',
+#     'Леон', 'Богемская рапсодия', 'Город грехов',
+#     'Мементо', 'Отступники', 'Деревня'
+# ]
+#
+# film = int(input('Сколько фильмов хотите добивить? '))
+# my_films = []
+#
+# for _ in range(film):
+#     film_name = input('Введите название фильма: ')
+#     if is_film_exist(film_name, films):
+#         my_films.append(film_name)
+#     else:
+#         print(f'Ошибка: фильма {film_name} у нас нет:(')
+# print(f'Ваш список любимых фильмов: ', end='')
+# for i_elem in my_films:
+#     print(i_elem, end=' ')
+
+#Задание 4. Анализ слова — 2
+# def is_palindrome_list(word):
+#     char_list = list(word.lower())
+#     reversed_list = char_list[::-1]
+#     return char_list == reversed_list
+#
+# words = input('Введите слово: ')
+#
+# if is_palindrome_list(words):
+#     print('Слово является палиндромом')
+# else:
+#     print('Слово не является палидромом')
+
+# def insertion_sort(arr):
+#     for i in range(1, len(arr)):
+#         current_element = arr[i]
+#         j = i - 1
+#         while j >= 0 and arr[j] > current_element:
+#             arr[j + 1] = arr[j]
+#             j -= 1
+#         arr[j + 1] = current_element
+#
+# Задание 5. Сортировка
+# my_list = []
+# my_list_2 = []
+# num = int(input('Сколько добавить? '))
+# for _ in range(num):
+#     number = int(input('Введите число: '))
+#     my_list.append(number)
+#
+# print(f'Изначальный список: {my_list}')
+# insertion_sort(my_list)
+# print(f'Отсортированый список: {my_list}')
+#
+#Задание 6. Уникальное объединение списков
+# def merge_sorted_lists(list_1, list_2, my_list):
+#     for i in list_1:
+#         for a in list_2:
+#             if i > a:
+#                 my_list.append(i)
+#             else:
+#                 my_list.append(a)
+#
+# list1 = [1, 3, 5, 7, 9]
+# list2 = [2, 4, 5, 6, 8, 10]
+# my_list = []
+# merged = merge_sorted_lists(list1, list2, my_list)
+# print(merged)
+
+
+#Задание 7. Детали
+# shop = [['каретка', 1200], ['шатун', 1000], ['седло', 300],
+#         ['педаль', 100], ['седло', 1500], ['рама', 12000],
+#         ['обод', 2000], ['шатун', 200], ['седло', 2700]]
+# my_list = []
+#
+# name = input('Название детали: ')
+# count = 0
+# total_cost = 0
+#
+# for detail, price in shop:
+#     if detail == name:
+#         count += 1
+#         total_cost += price
+#
+# print(f'Количество деталей: {count}')
+# print(f'Общая стоимость: {total_cost}')
+
+#Задача 8. Песни
+# violator_songs = [
+#
+# ['World in My Eyes', 4.86],
+#
+# ['Sweetest Perfection', 4.43],
+#
+# ['Personal Jesus', 4.56],
+#
+# ['Halo', 4.9],
+#
+# ['Waiting for the Night', 6.07],
+#
+# ['Enjoy the Silence', 4.20],
+#
+# ['Policy of Truth', 4.76],
+#
+# ['Blue Dress', 4.29],
+#
+# ['Clean', 5.83]
+#
+# ]
+#
+# my_list = []
+# total = 0
+#
+# num = int(input('Сколько песен выбрать? '))
+# for i in range(num):
+#     name = input(f'Название {i + 1} песни: ')
+#     for music, time in violator_songs:
+#         if name == music:
+#             my_list.append(music)
+#             total += time
+#
+#
+# print(f'Общее звучание песен - {round(total, 2)} минуты')
+#
+#
+
+#Задание 9. Ролики
