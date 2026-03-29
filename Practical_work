@@ -1,154 +1,266 @@
 # Практика:
 # 1 задание:
 
-# video_cards = []
-# video_cards_num = int(input('Количество видеокарт: '))
-# for i_num in range(video_cards_num):
-#     video = int(input(f'Видеокарта {i_num + 1}: '))
-#     video_cards.append(video)
-#
-# print(f'\nСтарый список видеокарт: {video_cards}')
-#
-# max_video_card = max(video_cards)
-#
-# for i_elem in video_cards:
-#     if i_elem == max_video_card:
-#         video_cards.remove(i_elem)
-#
-#
-# print(f'\nНовый список видеокарт: {video_cards}')
+video_cards = []
+video_cards_num = int(input('Количество видеокарт: '))
+for i_num in range(video_cards_num):
+    video = int(input(f'Видеокарта {i_num + 1}: '))
+    video_cards.append(video)
+
+print(f'\nСтарый список видеокарт: {video_cards}')
+
+max_video_card = max(video_cards)
+
+for i_elem in video_cards:
+    if i_elem == max_video_card:
+        video_cards.remove(i_elem)
+
+
+print(f'\nНовый список видеокарт: {video_cards}')
 
 # Задание 2. Кино
 
-# def is_film_exist(movie, films_list):
-#     for i_movie in films_list:
-#         if i_movie == movie:
-#             return True
-#
-# films = [
-#     'Крепкий орешек', 'Назад в будущее', 'Таксист',
-#     'Леон', 'Богемская рапсодия', 'Город грехов',
-#     'Мементо', 'Отступники', 'Деревня'
-# ]
-#
-# film = int(input('Сколько фильмов хотите добивить? '))
-# my_films = []
-#
-# for _ in range(film):
-#     film_name = input('Введите название фильма: ')
-#     if is_film_exist(film_name, films):
-#         my_films.append(film_name)
-#     else:
-#         print(f'Ошибка: фильма {film_name} у нас нет:(')
-# print(f'Ваш список любимых фильмов: ', end='')
-# for i_elem in my_films:
-#     print(i_elem, end=' ')
+def is_film_exist(movie, films_list):
+    for i_movie in films_list:
+        if i_movie == movie:
+            return True
+
+films = [
+    'Крепкий орешек', 'Назад в будущее', 'Таксист',
+    'Леон', 'Богемская рапсодия', 'Город грехов',
+    'Мементо', 'Отступники', 'Деревня'
+]
+
+film = int(input('Сколько фильмов хотите добивить? '))
+my_films = []
+
+for _ in range(film):
+    film_name = input('Введите название фильма: ')
+    if is_film_exist(film_name, films):
+        my_films.append(film_name)
+    else:
+        print(f'Ошибка: фильма {film_name} у нас нет:(')
+print(f'Ваш список любимых фильмов: ', end='')
+for i_elem in my_films:
+    print(i_elem, end=' ')
+
+#Задание 3. Бегущие цифры
+def cyclic_shift_right(st, step):
+    n = len(st)
+    if n == 0:
+        return st
+    step = step % n
+    for _ in range(step):
+        st.insert(0, st.pop())
+    return st
+
+my_list = []
+step = int(input('Сдвиг: '))
+
+for i in range(5):
+    num = int(input('Введите число: '))
+    my_list.append(num)
+print(f'Изначальный список: {my_list}')
+
+print(f'Сдвинутый список: {cyclic_shift_right(my_list, step)}')
 
 #Задание 4. Анализ слова — 2
-# def is_palindrome_list(word):
-#     char_list = list(word.lower())
-#     reversed_list = char_list[::-1]
-#     return char_list == reversed_list
-#
-# words = input('Введите слово: ')
-#
-# if is_palindrome_list(words):
-#     print('Слово является палиндромом')
-# else:
-#     print('Слово не является палидромом')
+def is_palindrome_list(word):
+    char_list = list(word.lower())
+    reversed_list = char_list[::-1]
+    return char_list == reversed_list
 
-# def insertion_sort(arr):
-#     for i in range(1, len(arr)):
-#         current_element = arr[i]
-#         j = i - 1
-#         while j >= 0 and arr[j] > current_element:
-#             arr[j + 1] = arr[j]
-#             j -= 1
-#         arr[j + 1] = current_element
+words = input('Введите слово: ')
+
+if is_palindrome_list(words):
+    print('Слово является палиндромом')
+else:
+    print('Слово не является палидромом')
+
+def insertion_sort(arr):
+    for i in range(1, len(arr)):
+        current_element = arr[i]
+        j = i - 1
+        while j >= 0 and arr[j] > current_element:
+            arr[j + 1] = arr[j]
+            j -= 1
+        arr[j + 1] = current_element
 #
 # Задание 5. Сортировка
-# my_list = []
-# my_list_2 = []
-# num = int(input('Сколько добавить? '))
-# for _ in range(num):
-#     number = int(input('Введите число: '))
-#     my_list.append(number)
+def insertion_sort(arr):
+    n = len(arr)
+    for i in range(n):
+        min_index = i
+        for j in range(i + 1, n):
+            if arr[j] < arr[min_index]:
+                min_index = j
+        arr[i], arr[min_index] = arr[min_index], arr[i]
+
+my_list = []
+my_list_2 = []
+num = int(input('Сколько добавить? '))
+for _ in range(num):
+    number = int(input('Введите число: '))
+    my_list.append(number)
+
+print(f'Изначальный список: {my_list}')
+insertion_sort(my_list)
+print(f'Отсортированый список: {my_list}')
 #
-# print(f'Изначальный список: {my_list}')
-# insertion_sort(my_list)
-# print(f'Отсортированый список: {my_list}')
-#
+
 #Задание 6. Уникальное объединение списков
-# def merge_sorted_lists(list_1, list_2, my_list):
-#     for i in list_1:
-#         for a in list_2:
-#             if i > a:
-#                 my_list.append(i)
-#             else:
-#                 my_list.append(a)
-#
-# list1 = [1, 3, 5, 7, 9]
-# list2 = [2, 4, 5, 6, 8, 10]
-# my_list = []
-# merged = merge_sorted_lists(list1, list2, my_list)
-# print(merged)
+
+def merge_sorted_lists(list_1, list_2):
+    merged = []
+    combined = list_1 + list_2
+    for num in combined:
+        if num not in merged:
+            merged.append(num)
+    merged.sort()
+    return merged
+
+list1 = [1, 3, 5, 7, 9, 10]
+list2 = [2, 4, 5, 6, 8, 10]
+merged = merge_sorted_lists(list1, list2)
+print(merged)
 
 
 #Задание 7. Детали
-# shop = [['каретка', 1200], ['шатун', 1000], ['седло', 300],
-#         ['педаль', 100], ['седло', 1500], ['рама', 12000],
-#         ['обод', 2000], ['шатун', 200], ['седло', 2700]]
-# my_list = []
-#
-# name = input('Название детали: ')
-# count = 0
-# total_cost = 0
-#
-# for detail, price in shop:
-#     if detail == name:
-#         count += 1
-#         total_cost += price
-#
-# print(f'Количество деталей: {count}')
-# print(f'Общая стоимость: {total_cost}')
+shop = [['каретка', 1200], ['шатун', 1000], ['седло', 300],
+        ['педаль', 100], ['седло', 1500], ['рама', 12000],
+        ['обод', 2000], ['шатун', 200], ['седло', 2700]]
+my_list = []
+
+name = input('Название детали: ')
+count = 0
+total_cost = 0
+
+for detail, price in shop:
+    if detail == name:
+        count += 1
+        total_cost += price
+
+print(f'Количество деталей: {count}')
+print(f'Общая стоимость: {total_cost}')
 
 #Задача 8. Песни
-# violator_songs = [
-#
-# ['World in My Eyes', 4.86],
-#
-# ['Sweetest Perfection', 4.43],
-#
-# ['Personal Jesus', 4.56],
-#
-# ['Halo', 4.9],
-#
-# ['Waiting for the Night', 6.07],
-#
-# ['Enjoy the Silence', 4.20],
-#
-# ['Policy of Truth', 4.76],
-#
-# ['Blue Dress', 4.29],
-#
-# ['Clean', 5.83]
-#
-# ]
-#
-# my_list = []
-# total = 0
-#
-# num = int(input('Сколько песен выбрать? '))
-# for i in range(num):
-#     name = input(f'Название {i + 1} песни: ')
-#     for music, time in violator_songs:
-#         if name == music:
-#             my_list.append(music)
-#             total += time
-#
-#
-# print(f'Общее звучание песен - {round(total, 2)} минуты')
-#
-#
+violator_songs = [
+
+['World in My Eyes', 4.86],
+
+['Sweetest Perfection', 4.43],
+
+['Personal Jesus', 4.56],
+
+['Halo', 4.9],
+
+['Waiting for the Night', 6.07],
+
+['Enjoy the Silence', 4.20],
+
+['Policy of Truth', 4.76],
+
+['Blue Dress', 4.29],
+
+['Clean', 5.83]
+
+]
+
+my_list = []
+total = 0
+
+num = int(input('Сколько песен выбрать? '))
+for i in range(num):
+    name = input(f'Название {i + 1} песни: ')
+    for music, time in violator_songs:
+        if name == music:
+            my_list.append(music)
+            total += time
+
+
+print(f'Общее звучание песен - {round(total, 2)} минуты')
+
+
 
 #Задание 9. Ролики
+list_roll = []
+list_size = []
+total = 0
+
+size_roll = int(input('Количество роликов: '))
+for i in range(size_roll):
+    size = int(input(f'Размер пары {i + 1}: '))
+    list_roll.append(size)
+
+human = int(input('Количество людей: '))
+for i in range(human):
+    size_human = int(input(f'Размер ноги человека {i + 1}: '))
+    list_size.append(size_human)
+
+list_roll.sort()
+list_size.sort()
+index_roll = 0
+
+for size_human in list_size:
+    while index_roll < len(list_roll) and list_roll[index_roll] < size_human:
+        index_roll += 1
+
+    if index_roll < len(list_roll):
+        total += 1
+        index_roll += 1
+    else:
+        break
+
+print(f'Наибольшее количество людей, которые могут взять ролики: {total}')
+
+#Задание 10. Считалка
+def josephuse(winner, k):
+    current = 0
+    step = 1
+    while len(winner) > 1:
+        print(f'\nТекущий круг людей: {winner}')
+        print(f'Начало счета с номера: {winner[current]}')
+        out = (current + k - 1) % len(winner)
+        removed = winner.pop(out)
+        print(f'Выбывает человек под номером: {removed} ')
+        current = out % len(winner)
+    return winner[0]
+
+
+my_list = []
+num = int(input('Количество человек: '))
+my_list.extend(list(range(1, num + 1)))
+
+counting_number = int(input('Какое число в считалке? '))
+print(f'Значит, выбывает каждый {counting_number}-й человек')
+
+winner = josephuse(my_list, counting_number)
+print(f'\nПоследний оставшийся номер: {winner}')
+
+#Задание 11. Симметричная последовательность
+def make_symmetric():
+    n = int(input("Количество чисел: "))
+    sequence = []
+
+    for i in range(n):
+        num = int(input(f"Число: "))
+        sequence.append(num)
+
+    print(f"Последовательность: {sequence}")
+
+    if sequence == sequence[::-1]:
+        print("Нужно приписать чисел: 0")
+        print("Сами числа: []")
+        return
+
+    for start in range(n):
+        suffix = sequence[start:]
+        if suffix == suffix[::-1]:
+            to_add = sequence[:start][::-1]
+            print(f"Нужно приписать чисел: {len(to_add)}")
+            print(f"Сами числа: {to_add}")
+            return
+
+make_symmetric()
+
+
